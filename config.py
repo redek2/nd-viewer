@@ -1,6 +1,6 @@
-from defaults import rotation_planes
-
 """Globalne stałe konfiguracyjne aplikacji."""
+
+from defaults import rotation_planes
 
 # Okno
 SCREEN_WIDTH = 1280
@@ -24,7 +24,7 @@ ROTATION_SPEED = 0.01
 # Płaszczyzny obrotu (pary indeksów osi), w kolejności składania macierzy.
 # Odpowiada oryginalnemu: dot(rotation_matrix_z, rotation_matrix_xw)
 
-ROTATION_PLANES = [(0,1)]
+ROTATION_PLANES = None
 SHAPE = "hypercube"
 
 # Projekcja
