@@ -1,3 +1,5 @@
+from defaults import rotation_planes
+
 """Globalne stałe konfiguracyjne aplikacji."""
 
 # Okno
@@ -22,13 +24,13 @@ ROTATION_SPEED = 0.01
 # Płaszczyzny obrotu (pary indeksów osi), w kolejności składania macierzy.
 # Odpowiada oryginalnemu: dot(rotation_matrix_z, rotation_matrix_xw)
 
-#ROTATION_PLANES = [(0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 7), (7, 8), (8, 9)]
-#ROTATION_PLANES = [(0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 6)]
-ROTATION_PLANES = [(0, 1), (0, 2), (2, 3), (1, 3)]     # 4D
-#ROTATION_PLANES = [(0, 1), (0, 2), (1, 2)]             # 3D
-#ROTATION_PLANES = [(0, 1)]                             # 2D
+ROTATION_PLANES = [(0,1)]
+SHAPE = "hypercube"
 
 # Projekcja
-PROJECTION_SCALE = 1000 # 2D - 200; 3D - 400; 4D - 1000
+PROJECTION_SCALE = 1000
 PROJECTION_OFFSET = (SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2)
 CAMERA_DISTANCE = 3.0
+
+if ROTATION_PLANES is None:
+    ROTATION_PLANES = rotation_planes(DIMENSIONS)
