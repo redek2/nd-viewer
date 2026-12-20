@@ -24,3 +24,13 @@ def generate_edges(vertices):
             if diff == 1:
                 edges.append((i, j))
     return edges
+
+def generate(dim):
+    """Zwraca parę (wierzchołki, krawędzie) hipersześcianu o zadanej liczbie wymiarów.
+
+    Łączy generate_vertices i generate_edges w jeden kontrakt zgodny
+    z rejestrem kształtów (shapes.py).
+    """
+    vertices = generate_vertices(dim)
+    edges = generate_edges(vertices)
+    return (vertices, edges)

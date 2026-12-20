@@ -5,7 +5,6 @@ from defaults import rotation_planes, camera_distance, projection_scale
 # Okno
 SCREEN_WIDTH = 1280
 SCREEN_HEIGHT = 720
-CAPTION = "Tesseract"
 FPS = 60
 
 # Czcionka
@@ -31,6 +30,8 @@ SHAPE = "hypercube"
 PROJECTION_SCALE = None
 PROJECTION_OFFSET = (SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2)
 CAMERA_DISTANCE = None
+
+CAPTION = f"{SHAPE} {DIMENSIONS}D"
 
 if ROTATION_PLANES is None:
     ROTATION_PLANES = rotation_planes(DIMENSIONS)
