@@ -28,3 +28,18 @@ def camera_distance(shape, dim):
 
     radius = _RADIUS_FUNCS[shape](dim)
     return radius + 1.0
+
+def projection_scale(dim, camera_dist, target=111):
+    """Zwraca domyślną skalę projekcji dla zadanej liczby wymiarów.
+
+    Reguła: target * camera_dist ** (dim - 2). Każda redukcja wymiaru
+    w rzucie perspektywicznym dzieli przez ~camera_dist, więc skala musi
+    rosnąć wykładniczo, aby obraz zachował stały rozmiar na ekranie
+    niezależnie od wymiaru.
+
+    Dla dim < 2: ValueError.
+    """
+    if dim < 2:
+        raise ValueError("Proszę wybrać minimum dwa wymiary")
+
+    return target * camera_dist ** (dim - 2)
