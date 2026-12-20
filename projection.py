@@ -8,11 +8,11 @@ from config import CAMERA_DISTANCE
 
 
 def project_point(point, scale, offset_x, offset_y):
-    """Rzutuje pojedynczy punkt na płaszczyznę 2D.
+    """Rzutowanie punktów n-wymiarowych na przestrzeń 2D.
 
-    Obecna implementacja to prosty rzut ortograficzny - bierze wprost
-    pierwsze dwie współrzędne punktu, tak jak w oryginalnym kodzie.
-    Tu docelowo trafi rekurencyjna funkcja redukująca wymiar.
+    Rzut perspektywiczny: iteracyjna redukcja wymiarów N → N-1 → ... → 2.
+    Każdy krok dzieli przez (CAMERA_DISTANCE + depth), co symuluje
+    perspektywę — punkty dalej wydają się mniejsze.
     """
 
     while len(point) > 2:

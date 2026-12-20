@@ -1,6 +1,6 @@
 """Globalne stałe konfiguracyjne aplikacji."""
 
-from defaults import rotation_planes
+from defaults import rotation_planes, camera_distance, projection_scale
 
 # Okno
 SCREEN_WIDTH = 1280
@@ -28,9 +28,15 @@ ROTATION_PLANES = None
 SHAPE = "hypercube"
 
 # Projekcja
-PROJECTION_SCALE = 1000
+PROJECTION_SCALE = None
 PROJECTION_OFFSET = (SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2)
-CAMERA_DISTANCE = 3.0
+CAMERA_DISTANCE = None
 
 if ROTATION_PLANES is None:
     ROTATION_PLANES = rotation_planes(DIMENSIONS)
+
+if CAMERA_DISTANCE is None:
+    CAMERA_DISTANCE = camera_distance(SHAPE, DIMENSIONS)
+
+if PROJECTION_SCALE is None:
+    PROJECTION_SCALE = projection_scale(DIMENSIONS, CAMERA_DISTANCE)
