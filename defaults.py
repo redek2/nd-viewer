@@ -1,4 +1,5 @@
 import itertools
+import math
 
 def rotation_planes(dim) -> list[tuple[int, int]]:
     """
@@ -14,3 +15,16 @@ def rotation_planes(dim) -> list[tuple[int, int]]:
         return list(itertools.combinations(range(dim), 2))
     elif (dim >= 4):
         return [(0, b) for b in range(1, dim)]
+
+def camera_distance(shape, dim):
+    _RADIUS_FUNCS = {
+        "hypercube": lambda dim: math.sqrt(dim),
+        "hypersphere": lambda dim: 1.0,
+    }
+
+    if shape not in _RADIUS_FUNCS:
+        available = ", ".join(_RADIUS_FUNCS.keys())
+        raise ValueError(f"Nieznany kształt: {shape}. Dostępne: {available}")
+
+    radius = _RADIUS_FUNCS[shape](dim)
+    return radius + 1.0
